@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>
+
+Pending Articles
+
+</h2>
+
+{% for article in articles %}
+
+<div class="card mb-3">
+
+<div class="card-body">
+
+<h4>
+
+{{ article.title }}
+
+</h4>
+
+<p>
+
+{{ article.content|truncatewords:30 }}
+
+</p>
+
+<a class="btn btn-success"
+
+href="{% url 'approve_article' article.pk %}">
+
+Approve
+
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p>
+
+No pending articles.
+
+</p>
+
+{% endfor %}
+
+{% endblock %}

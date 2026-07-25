@@ -1,0 +1,137 @@
+from django.contrib.auth.models import AbstractUser
+from django.core.exceptions import ValidationError
+from django.db import models
+
+
+ROLE_CHOICES = (
+    ("reader", "Reader"),
+    ("journalist", "Journalist"),
+    ("editor", "Editor"),
+)
+
+
+class Publisher(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+
+    description = models.TextField(blank=True)
+
+    editors = models.ManyToManyField(
+        "CustomUser",
+        blank=True,
+        related_name="editor_publishers",
+    )
+
+    journalists = models.ManyToManyField(
+        "CustomUser",
+        blank=True,
+        related_name="journalist_publishers",
+    )
+
+    class Meta:
+        ordering = ["name"]
+        verbose_name_plural = "Publishers"
+
+    def __str__(self):
+        return self.name
+
+
+class CustomUser(AbstractUser):
+    role = models.CharField(
+        max_length=20,
+        choices=ROLE_CHOICES,
+        default="reader",
+    )
+
+    publisher_subscriptions = models.ManyToManyField(
+        Publisher,
+        blank=True,
+        related_name="subscribers",
+    )
+
+    journalist_subscriptions = models.ManyToManyField(
+        "self",
+        blank=True,
+        symmetrical=False,
+        related_name="followers",
+    )
+
+    @property
+    def is_reader(self):
+        return self.role == "reader"
+
+    @property
+    def is_journalist(self):
+        return self.role == "journalist"
+
+    @property
+    def is_editor(self):
+        return self.role == "editor"
+
+    def __str__(self):
+        return self.username
+
+
+class Article(models.Model):
+    title = models.CharField(max_length=200)
+
+    content = models.TextField()
+
+    author = models.ForeignKey(
+        CustomUser,
+        on_delete=models.CASCADE,
+        related_name="articles",
+    )
+
+    publisher = models.ForeignKey(
+        Publisher,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="articles",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    approved = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def clean(self):
+        if self.author is None and self.publisher is None:
+            raise ValidationError(
+                "An article must have at least an author or a publisher."
+            )
+
+    def __str__(self):
+        return self.title
+
+
+class Newsletter(models.Model):
+    title = models.CharField(max_length=200)
+
+    description = models.TextField()
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    author = models.ForeignKey(
+        CustomUser,
+        on_delete=models.CASCADE,
+        related_name="newsletters",
+    )
+
+    articles = models.ManyToManyField(
+        Article,
+        blank=True,
+        related_name="newsletters",
+    )
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def clean(self):
+        if not self.title.strip():
+            raise ValidationError("Newsletter title cannot be empty.")
+
+    def __str__(self):
+        return self.title

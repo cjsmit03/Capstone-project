@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Newsletters</h2>
+
+{% if user.role == "journalist" %}
+<a class="btn btn-primary mb-3"
+   href="{% url 'newsletter_create' %}">
+    Create Newsletter
+</a>
+{% endif %}
+
+{% for newsletter in newsletters %}
+
+<div class="card mb-3">
+
+    <div class="card-body">
+
+        <h4>{{ newsletter.title }}</h4>
+
+        <p>{{ newsletter.description }}</p>
+
+        <small>
+            {{ newsletter.author }}
+        </small>
+
+        <br><br>
+
+        {% if user == newsletter.author or user.role == "editor" %}
+
+        <a class="btn btn-warning"
+           href="{% url 'newsletter_edit' newsletter.pk %}">
+            Edit
+        </a>
+
+        {% endif %}
+
+        {% if user.role == "editor" %}
+
+        <a class="btn btn-danger"
+           href="{% url 'newsletter_delete' newsletter.pk %}">
+            Delete
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<p>No newsletters available.</p>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,418 @@
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import AuthenticationForm
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required, permission_required
+from django.core.mail import send_mail
+from django.http import HttpResponseForbidden
+from django.views.decorators.http import require_POST
+
+import requests
+
+from .forms import ArticleForm
+from .forms import NewsletterForm
+from .models import Article
+from .models import Newsletter
+from .forms import RegisterForm
+from .models import Article
+from .models import Newsletter
+
+
+def home(request):
+
+    return render(
+        request,
+        "news/home.html",
+    )
+
+
+def register(request):
+
+    if request.method == "POST":
+
+        form = RegisterForm(request.POST)
+
+        if form.is_valid():
+
+            user = form.save()
+
+            login(request, user)
+
+            return redirect("home")
+
+    else:
+
+        form = RegisterForm()
+
+    return render(
+        request,
+        "news/register.html",
+        {
+            "form": form
+        },
+    )
+
+
+def login_user(request):
+
+    if request.method == "POST":
+
+        form = AuthenticationForm(
+            request,
+            data=request.POST,
+        )
+
+        if form.is_valid():
+
+            login(
+                request,
+                form.get_user(),
+            )
+
+            return redirect("home")
+
+    else:
+
+        form = AuthenticationForm()
+
+    return render(
+        request,
+        "news/login.html",
+        {
+            "form": form
+        },
+    )
+
+
+@login_required
+def article_list(request):
+
+    articles = Article.objects.filter(
+        approved=True
+    )
+
+    return render(
+        request,
+        "news/article_list.html",
+        {
+            "articles": articles
+        },
+    )
+
+
+@login_required
+def article_detail(request, pk):
+
+    article = get_object_or_404(
+        Article,
+        pk=pk,
+    )
+
+    return render(
+        request,
+        "news/article_detail.html",
+        {
+            "article": article
+        },
+    )
+
+
+@login_required
+def newsletter_list(request):
+
+    newsletters = Newsletter.objects.all()
+
+    return render(
+        request,
+        "news/newsletter_list.html",
+        {
+            "newsletters": newsletters
+        },
+    )
+
+
+@login_required
+def article_create(request):
+
+    if request.user.role != "journalist":
+        return HttpResponseForbidden("Only journalists can create articles.")
+
+    if request.method == "POST":
+
+        form = ArticleForm(request.POST)
+
+        if form.is_valid():
+
+            article = form.save(commit=False)
+            article.author = request.user
+            article.save()
+
+            messages.success(request, "Article created.")
+
+            return redirect("article_detail", article.pk)
+
+    else:
+        form = ArticleForm()
+
+    return render(
+        request,
+        "news/article_form.html",
+        {
+            "form": form,
+            "title": "Create Article",
+        },
+    )
+
+
+@login_required
+def article_edit(request, pk):
+
+    article = get_object_or_404(
+        Article,
+        pk=pk,
+    )
+
+    if request.user != article.author and request.user.role != "editor":
+        return HttpResponseForbidden()
+
+    if request.method == "POST":
+
+        form = ArticleForm(
+            request.POST,
+            instance=article,
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                "Article updated.",
+            )
+
+            return redirect(
+                "article_detail",
+                article.pk,
+            )
+
+    else:
+
+        form = ArticleForm(instance=article)
+
+    return render(
+        request,
+        "news/article_form.html",
+        {
+            "form": form,
+            "title": "Edit Article",
+        },
+    )
+
+
+@login_required
+def article_delete(request, pk):
+
+    article = get_object_or_404(
+        Article,
+        pk=pk,
+    )
+
+    if request.user != article.author and request.user.role != "editor":
+        return HttpResponseForbidden()
+
+    article.delete()
+
+    messages.success(
+        request,
+        "Article deleted.",
+    )
+
+    return redirect("article_list")
+
+
+@login_required
+def pending_articles(request):
+
+    if request.user.role != "editor":
+        return HttpResponseForbidden()
+
+    articles = Article.objects.filter(
+        approved=False
+    )
+
+    return render(
+        request,
+        "news/pending_articles.html",
+        {
+            "articles": articles,
+        },
+    )
+
+
+@login_required
+def approve_article(request, pk):
+
+    if request.user.role != "editor":
+        return HttpResponseForbidden()
+
+    article = get_object_or_404(
+        Article,
+        pk=pk,
+    )
+
+    article.approved = True
+    article.save()
+
+    recipients = []
+
+    for user in article.author.followers.all():
+        recipients.append(user.email)
+
+    if article.publisher:
+
+        for user in article.publisher.subscribers.all():
+            recipients.append(user.email)
+
+    recipients = list(set(filter(None, recipients)))
+
+    if recipients:
+
+        send_mail(
+            subject=article.title,
+            message=article.content,
+            from_email=None,
+            recipient_list=recipients,
+            fail_silently=True,
+        )
+
+    try:
+
+        requests.post(
+            "http://127.0.0.1:8000/api/approved/",
+            json={
+                "article": article.id,
+                "title": article.title,
+            },
+            timeout=3,
+        )
+
+    except Exception:
+        pass
+
+    messages.success(
+        request,
+        "Article approved.",
+    )
+
+    return redirect("pending_articles")
+    
+@login_required
+def newsletter_create(request):
+
+    if request.user.role != "journalist":
+        return HttpResponseForbidden()
+
+    if request.method == "POST":
+
+        form = NewsletterForm(request.POST)
+
+        if form.is_valid():
+
+            newsletter = form.save(commit=False)
+            newsletter.author = request.user
+            newsletter.save()
+
+            form.save_m2m()
+
+            messages.success(
+                request,
+                "Newsletter created.",
+            )
+
+            return redirect("newsletter_list")
+
+    else:
+
+        form = NewsletterForm()
+
+    return render(
+        request,
+        "news/newsletter_form.html",
+        {
+            "form": form,
+            "title": "Create Newsletter",
+        },
+    )
+
+
+@login_required
+def newsletter_edit(request, pk):
+
+    newsletter = get_object_or_404(
+        Newsletter,
+        pk=pk,
+    )
+
+    if (
+        request.user != newsletter.author
+        and request.user.role != "editor"
+    ):
+        return HttpResponseForbidden()
+
+    if request.method == "POST":
+
+        form = NewsletterForm(
+            request.POST,
+            instance=newsletter,
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                "Newsletter updated.",
+            )
+
+            return redirect("newsletter_list")
+
+    else:
+
+        form = NewsletterForm(
+            instance=newsletter,
+        )
+
+    return render(
+        request,
+        "news/newsletter_form.html",
+        {
+            "form": form,
+            "title": "Edit Newsletter",
+        },
+    )
+
+
+@login_required
+def newsletter_delete(request, pk):
+
+    newsletter = get_object_or_404(
+        Newsletter,
+        pk=pk,
+    )
+
+    if request.user.role != "editor":
+        return HttpResponseForbidden()
+
+    newsletter.delete()
+
+    messages.success(
+        request,
+        "Newsletter deleted.",
+    )
+
+    return redirect("newsletter_list")

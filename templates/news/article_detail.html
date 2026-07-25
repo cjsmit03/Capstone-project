@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>
+
+{{ article.title }}
+
+</h2>
+
+<p>
+
+{{ article.content }}
+
+</p>
+
+<hr>
+
+<a class="btn btn-warning"
+
+href="{% url 'article_edit' article.pk %}">
+
+Edit
+
+</a>
+
+<a class="btn btn-danger"
+
+href="{% url 'article_delete' article.pk %}">
+
+Delete
+
+</a>
+
+{% endblock %}

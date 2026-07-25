@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Articles</h2>
+
+<a href="{% url 'article_create' %}"
+   class="btn btn-primary mb-3">
+
+Create Article
+
+</a>
+
+{% for article in articles %}
+
+<div class="card mb-3">
+
+<div class="card-body">
+
+<h4>
+
+<a href="{% url 'article_detail' article.pk %}">
+
+{{ article.title }}
+
+</a>
+
+</h4>
+
+<p>
+
+{{ article.content|truncatewords:30 }}
+
+</p>
+
+<small>
+
+{{ article.author }}
+
+</small>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p>No articles.</p>
+
+{% endfor %}
+
+{% endblock %}
