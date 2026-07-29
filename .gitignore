@@ -1,10 +1,40 @@
-venv/
+# Python
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Django
 db.sqlite3
-.env
-.idea/
-.vscode/
-.DS_Store
+*.sqlite3
+
+# Media
 media/
+
+# Static files collected by collectstatic
+staticfiles/
+
+# Environment files
+.env
+
+# IDEs
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Test / Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Bytecode
+*.pyo

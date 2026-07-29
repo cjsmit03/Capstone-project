@@ -25,16 +25,18 @@ class NewsTests(TestCase):
             username="reader",
             password="password123",
             role="reader",
-        )
+        )   
 
         self.journalist = CustomUser.objects.create_user(
             username="journalist",
+            email="journalist@test.com",
             password="password123",
             role="journalist",
-        )
+        )       
 
         self.editor = CustomUser.objects.create_user(
             username="editor",
+            email="editor@test.com",
             password="password123",
             role="editor",
         )

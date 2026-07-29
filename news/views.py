@@ -2,93 +2,69 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
-from django.shortcuts import get_object_or_404
-from django.shortcuts import redirect
-from django.shortcuts import render
-from django.contrib.auth.decorators import login_required, permission_required
 from django.core.mail import send_mail
 from django.http import HttpResponseForbidden
-from django.views.decorators.http import require_POST
+from django.shortcuts import get_object_or_404, redirect, render
 
 import requests
 
-from .forms import ArticleForm
-from .forms import NewsletterForm
-from .models import Article
-from .models import Newsletter
-from .forms import RegisterForm
-from .models import Article
-from .models import Newsletter
+from .forms import ArticleForm, NewsletterForm, RegisterForm
+from .models import Article, Newsletter
 
 
 def home(request):
-
-    return render(
-        request,
-        "news/home.html",
-    )
+    """Display the home page."""
+    return render(request, "news/home.html")
 
 
 def register(request):
+    """Register a new user account."""
 
     if request.method == "POST":
-
         form = RegisterForm(request.POST)
 
         if form.is_valid():
-
             user = form.save()
-
             login(request, user)
-
             return redirect("home")
-
     else:
-
         form = RegisterForm()
 
     return render(
         request,
         "news/register.html",
-        {
-            "form": form
-        },
+        {"form": form},
     )
 
 
 def login_user(request):
+    """Authenticate and log in a user."""
 
     if request.method == "POST":
-
         form = AuthenticationForm(
             request,
             data=request.POST,
         )
 
         if form.is_valid():
-
             login(
                 request,
                 form.get_user(),
             )
-
             return redirect("home")
-
     else:
-
         form = AuthenticationForm()
 
     return render(
         request,
         "news/login.html",
-        {
-            "form": form
-        },
+        {"form": form},
     )
 
 
 @login_required
 def article_list(request):
+    """Display all approved articles."""
 
     articles = Article.objects.filter(
         approved=True
@@ -97,14 +73,13 @@ def article_list(request):
     return render(
         request,
         "news/article_list.html",
-        {
-            "articles": articles
-        },
+        {"articles": articles},
     )
 
 
 @login_required
 def article_detail(request, pk):
+    """Display a single article."""
 
     article = get_object_or_404(
         Article,
@@ -114,46 +89,49 @@ def article_detail(request, pk):
     return render(
         request,
         "news/article_detail.html",
-        {
-            "article": article
-        },
+        {"article": article},
     )
 
 
 @login_required
 def newsletter_list(request):
+    """Display all newsletters."""
 
     newsletters = Newsletter.objects.all()
 
     return render(
         request,
         "news/newsletter_list.html",
-        {
-            "newsletters": newsletters
-        },
+        {"newsletters": newsletters},
     )
 
 
 @login_required
 def article_create(request):
+    """Create a new article."""
 
     if request.user.role != "journalist":
-        return HttpResponseForbidden("Only journalists can create articles.")
+        return HttpResponseForbidden(
+            "Only journalists can create articles."
+        )
 
     if request.method == "POST":
-
         form = ArticleForm(request.POST)
 
         if form.is_valid():
-
             article = form.save(commit=False)
             article.author = request.user
             article.save()
 
-            messages.success(request, "Article created.")
+            messages.success(
+                request,
+                "Article created.",
+            )
 
-            return redirect("article_detail", article.pk)
-
+            return redirect(
+                "article_detail",
+                article.pk,
+            )
     else:
         form = ArticleForm()
 
@@ -169,24 +147,26 @@ def article_create(request):
 
 @login_required
 def article_edit(request, pk):
+    """Edit an existing article."""
 
     article = get_object_or_404(
         Article,
         pk=pk,
     )
 
-    if request.user != article.author and request.user.role != "editor":
+    if (
+        request.user != article.author
+        and request.user.role != "editor"
+    ):
         return HttpResponseForbidden()
 
     if request.method == "POST":
-
         form = ArticleForm(
             request.POST,
             instance=article,
         )
 
         if form.is_valid():
-
             form.save()
 
             messages.success(
@@ -198,10 +178,10 @@ def article_edit(request, pk):
                 "article_detail",
                 article.pk,
             )
-
     else:
-
-        form = ArticleForm(instance=article)
+        form = ArticleForm(
+            instance=article,
+        )
 
     return render(
         request,
@@ -215,13 +195,17 @@ def article_edit(request, pk):
 
 @login_required
 def article_delete(request, pk):
+    """Delete an article."""
 
     article = get_object_or_404(
         Article,
         pk=pk,
     )
 
-    if request.user != article.author and request.user.role != "editor":
+    if (
+        request.user != article.author
+        and request.user.role != "editor"
+    ):
         return HttpResponseForbidden()
 
     article.delete()
@@ -236,6 +220,7 @@ def article_delete(request, pk):
 
 @login_required
 def pending_articles(request):
+    """Display articles awaiting editor approval."""
 
     if request.user.role != "editor":
         return HttpResponseForbidden()
@@ -247,14 +232,13 @@ def pending_articles(request):
     return render(
         request,
         "news/pending_articles.html",
-        {
-            "articles": articles,
-        },
+        {"articles": articles},
     )
 
 
 @login_required
 def approve_article(request, pk):
+    """Approve an article and notify subscribers."""
 
     if request.user.role != "editor":
         return HttpResponseForbidden()
@@ -273,14 +257,14 @@ def approve_article(request, pk):
         recipients.append(user.email)
 
     if article.publisher:
-
         for user in article.publisher.subscribers.all():
             recipients.append(user.email)
 
-    recipients = list(set(filter(None, recipients)))
+    recipients = list(
+        set(filter(None, recipients))
+    )
 
     if recipients:
-
         send_mail(
             subject=article.title,
             message=article.content,
@@ -290,7 +274,6 @@ def approve_article(request, pk):
         )
 
     try:
-
         requests.post(
             "http://127.0.0.1:8000/api/approved/",
             json={
@@ -299,7 +282,6 @@ def approve_article(request, pk):
             },
             timeout=3,
         )
-
     except Exception:
         pass
 
@@ -309,23 +291,22 @@ def approve_article(request, pk):
     )
 
     return redirect("pending_articles")
-    
+
+
 @login_required
 def newsletter_create(request):
+    """Create a new newsletter."""
 
     if request.user.role != "journalist":
         return HttpResponseForbidden()
 
     if request.method == "POST":
-
         form = NewsletterForm(request.POST)
 
         if form.is_valid():
-
             newsletter = form.save(commit=False)
             newsletter.author = request.user
             newsletter.save()
-
             form.save_m2m()
 
             messages.success(
@@ -334,9 +315,7 @@ def newsletter_create(request):
             )
 
             return redirect("newsletter_list")
-
     else:
-
         form = NewsletterForm()
 
     return render(
@@ -351,6 +330,7 @@ def newsletter_create(request):
 
 @login_required
 def newsletter_edit(request, pk):
+    """Edit an existing newsletter."""
 
     newsletter = get_object_or_404(
         Newsletter,
@@ -364,14 +344,12 @@ def newsletter_edit(request, pk):
         return HttpResponseForbidden()
 
     if request.method == "POST":
-
         form = NewsletterForm(
             request.POST,
             instance=newsletter,
         )
 
         if form.is_valid():
-
             form.save()
 
             messages.success(
@@ -380,9 +358,7 @@ def newsletter_edit(request, pk):
             )
 
             return redirect("newsletter_list")
-
     else:
-
         form = NewsletterForm(
             instance=newsletter,
         )
@@ -399,6 +375,7 @@ def newsletter_edit(request, pk):
 
 @login_required
 def newsletter_delete(request, pk):
+    """Delete a newsletter."""
 
     newsletter = get_object_or_404(
         Newsletter,

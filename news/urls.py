@@ -8,7 +8,11 @@ urlpatterns = [
 
     path("register/", views.register, name="register"),
     path("login/", views.login_user, name="login"),
-    path("logout/", LogoutView.as_view(), name="logout"),
+    path(
+        "logout/",
+        LogoutView.as_view(next_page="home"),
+        name="logout",
+    ),
 
     path("articles/", views.article_list, name="article_list"),
     path("articles/<int:pk>/", views.article_detail, name="article_detail"),
