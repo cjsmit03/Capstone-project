@@ -1,18 +1,18 @@
 # News Application
 
-## Overview
+A Django-based News Application developed as part of the HyperionDev Django Capstone Project.
 
-This project is a Django-based News Application developed as part of the HyperionDev Django Capstone Project.
-
-The application allows journalists to create articles and newsletters, editors to review and approve submitted articles, and readers to subscribe to publishers or journalists. When an article is approved, subscribers are notified by email and the article is logged through an internal REST API endpoint.
+This application provides a role-based news publishing platform where journalists create articles and newsletters, editors review and approve content, and readers subscribe to publishers or journalists to receive email notifications when new articles are published.
 
 ---
 
-## Features
+# Features
 
 - Custom User model
-- Reader, Journalist and Editor roles
-- Group-based permissions
+- Role-based authentication
+  - Reader
+  - Journalist
+  - Editor
 - Publisher management
 - Article management
 - Newsletter management
@@ -21,12 +21,12 @@ The application allows journalists to create articles and newsletters, editors t
 - Django Signals
 - Django REST Framework API
 - JWT Authentication
-- MariaDB database
+- MariaDB database support
 - Automated unit tests
 
 ---
 
-## Technologies
+# Technologies Used
 
 - Python 3
 - Django
@@ -34,28 +34,37 @@ The application allows journalists to create articles and newsletters, editors t
 - Simple JWT
 - MariaDB
 - Requests
-- HTML
+- HTML5
 - Bootstrap
 
 ---
 
-## Installation
+# Installation
 
-Clone the repository:
+## Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/news_application.git
-cd news_application
+git clone https://github.com/cjsmit03/News-Application.git
+cd News-Application
 ```
 
-Create a virtual environment:
+## Create a virtual environment
+
+### Linux/macOS
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-Install dependencies:
+### Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+## Install the required packages
 
 ```bash
 pip install -r requirements.txt
@@ -63,7 +72,7 @@ pip install -r requirements.txt
 
 ---
 
-## MariaDB Setup
+# Database Configuration (MariaDB)
 
 Create the database:
 
@@ -77,18 +86,18 @@ Create a database user:
 CREATE USER 'newsuser'@'localhost'
 IDENTIFIED BY 'password123';
 
-GRANT ALL PRIVILEGES ON *.* TO 'newsuser'@'localhost';
+GRANT ALL PRIVILEGES ON newsdb.* TO 'newsuser'@'localhost';
 
 FLUSH PRIVILEGES;
 ```
 
-Update the Django database configuration in:
+Update your database configuration inside:
 
 ```
 news_project/settings.py
 ```
 
-Run migrations:
+Run the migrations:
 
 ```bash
 python manage.py migrate
@@ -96,110 +105,171 @@ python manage.py migrate
 
 ---
 
-## Create Superuser
+# Create an Administrator Account
 
 ```bash
 python manage.py createsuperuser
 ```
 
+Follow the prompts to create an administrator account.
+
 ---
 
-## Run the Server
+# Running the Application
+
+Start the Django development server:
 
 ```bash
 python manage.py runserver
 ```
 
-Open:
+Open your browser and navigate to:
 
 ```
-http://127.0.0.1:8000
-```
-
----
-
-## Run Tests
-
-```bash
-python manage.py test news
+http://127.0.0.1:8000/
 ```
 
 ---
 
-## REST API
+# User Roles
 
-### Authentication
+## Reader
+
+- View approved articles
+- View newsletters
+- Subscribe to publishers
+- Subscribe to journalists
+
+## Journalist
+
+- Create articles
+- Edit their own articles
+- Create newsletters
+- Edit their own newsletters
+
+## Editor
+
+- Review submitted articles
+- Approve articles
+- Edit articles
+- Delete articles
+- Manage newsletters
+
+---
+
+# REST API
+
+## JWT Authentication
+
+Obtain an access token:
 
 ```
 POST /api/token/
 ```
 
-### Articles
+Refresh an access token:
 
 ```
-GET    /api/articles/
-GET    /api/articles/<id>/
-GET    /api/articles/subscribed/
-
-POST   /api/articles/
-PUT    /api/articles/<id>/
-DELETE /api/articles/<id>/
+POST /api/token/refresh/
 ```
 
-### Approval Endpoint
+---
+
+## Article Endpoints
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/api/articles/` | List articles |
+| GET | `/api/articles/<id>/` | Retrieve an article |
+| GET | `/api/articles/subscribed/` | View subscribed articles |
+| POST | `/api/articles/` | Create an article |
+| PUT | `/api/articles/<id>/` | Update an article |
+| DELETE | `/api/articles/<id>/` | Delete an article |
+
+---
+
+## Internal Approval Endpoint
 
 ```
 POST /api/approved/
 ```
 
----
-
-## User Roles
-
-### Reader
-
-- View articles
-- View newsletters
-- Subscribe to publishers
-- Subscribe to journalists
-
-### Journalist
-
-- Create articles
-- Update own articles
-- Create newsletters
-- Edit own newsletters
-
-### Editor
-
-- Review submitted articles
-- Approve articles
-- Delete articles
-- Edit newsletters
+Used internally when an editor approves an article.
 
 ---
 
-## Automated Testing
+# Running the Tests
 
-The project contains automated Django unit tests covering:
-
-- Model creation
-- REST API endpoints
-- User authentication
-- Newsletter functionality
-- Mocked email sending
-- Mocked REST API integration
-
-Run:
+Run the automated unit tests:
 
 ```bash
 python manage.py test news
 ```
 
+Current test coverage includes:
+
+- User authentication
+- Model creation
+- Article management
+- Newsletter functionality
+- REST API endpoints
+- Email notification workflow
+- Internal REST API integration
+
 ---
 
-## Author
+# Project Structure
 
-CJ Smit
+```
+News-Application/
+│
+├── manage.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── news/
+│   ├── migrations/
+│   ├── templates/
+│   ├── admin.py
+│   ├── api.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+│
+├── news_project/
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+│
+└── templates/
+    ├── base.html
+    └── news/
+```
+
+---
+
+# Future Improvements
+
+Possible future enhancements include:
+
+- Search functionality
+- Article categories and tags
+- Rich text editor for articles
+- User profile pages
+- Publisher management interface
+- Image uploads for articles
+- Pagination and filtering
+- Docker deployment
+
+---
+
+# Author
+
+**CJ Smit**
 
 HyperionDev Django Capstone Project
+
+GitHub: https://github.com/cjsmit03
