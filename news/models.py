@@ -36,6 +36,12 @@ class Publisher(models.Model):
 
 
 class CustomUser(AbstractUser):
+    """Custom user model with application-specific roles and subscriptions."""
+
+    email = models.EmailField(
+        unique=True,
+    )
+
     role = models.CharField(
         max_length=20,
         choices=ROLE_CHOICES,

@@ -23,6 +23,7 @@ class NewsTests(TestCase):
 
         self.reader = CustomUser.objects.create_user(
             username="reader",
+            email="reader@test.com",
             password="password123",
             role="reader",
         )   
