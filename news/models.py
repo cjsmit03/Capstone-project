@@ -107,7 +107,9 @@ class Article(models.Model):
         ordering = ["-created_at"]
 
     def clean(self):
-        if self.author is None and self.publisher is None:
+        author = getattr(self, "author", None)
+
+        if author is None and self.publisher is None:
             raise ValidationError(
                 "An article must have at least an author or a publisher."
             )

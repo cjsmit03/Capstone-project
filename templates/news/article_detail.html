@@ -3,33 +3,27 @@
 {% block content %}
 
 <h2>
-
-{{ article.title }}
-
+    {{ article.title }}
 </h2>
 
 <p>
-
-{{ article.content }}
-
+    {{ article.content }}
 </p>
 
 <hr>
 
+{% if user == article.author or user.role == "editor" %}
+
 <a class="btn btn-warning"
-
-href="{% url 'article_edit' article.pk %}">
-
-Edit
-
+   href="{% url 'article_edit' article.pk %}">
+    Edit
 </a>
 
 <a class="btn btn-danger"
-
-href="{% url 'article_delete' article.pk %}">
-
-Delete
-
+   href="{% url 'article_delete' article.pk %}">
+    Delete
 </a>
+
+{% endif %}
 
 {% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Publishers</h1>
+
+{% if user.role == "editor" %}
+<a href="{% url 'publisher_create' %}">
+    Create publisher
+</a>
+{% endif %}
+
+<ul>
+
+{% for publisher in publishers %}
+
+    <li>
+
+        {{ publisher.name }}
+
+        {% if user.role == "reader" %}
+
+            {% if publisher in user.publisher_subscriptions.all %}
+
+                <span style="color: green;">
+                    Subscribed
+                </span>
+
+            {% else %}
+
+                <a href="{% url 'subscribe_publisher' publisher.pk %}">
+                    Subscribe
+                </a>
+
+            {% endif %}
+
+        {% endif %}
+
+    </li>
+
+{% endfor %}
+
+</ul>
+
+{% endblock %}

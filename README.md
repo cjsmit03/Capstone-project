@@ -2,7 +2,7 @@
 
 A Django-based News Application developed as part of the HyperionDev Django Capstone Project.
 
-This application provides a role-based news publishing platform where journalists create articles and newsletters, editors review and approve content, and readers subscribe to publishers or journalists to receive email notifications when new articles are published.
+This application provides a role-based news publishing platform where journalists create articles and newsletters, editors create publishers and approve content, and readers subscribe to publishers to receive email notifications when new articles are published.
 
 ---
 
@@ -10,9 +10,9 @@ This application provides a role-based news publishing platform where journalist
 
 - Custom User model
 - Role-based authentication
-  - Reader
-  - Journalist
-  - Editor
+    - Reader
+    - Journalist
+    - Editor
 - Publisher management
 - Article management
 - Newsletter management
@@ -93,7 +93,7 @@ FLUSH PRIVILEGES;
 
 Update your database configuration inside:
 
-```
+```text
 news_project/settings.py
 ```
 
@@ -125,7 +125,7 @@ python manage.py runserver
 
 Open your browser and navigate to:
 
-```
+```text
 http://127.0.0.1:8000/
 ```
 
@@ -138,22 +138,34 @@ http://127.0.0.1:8000/
 - View approved articles
 - View newsletters
 - Subscribe to publishers
-- Subscribe to journalists
 
 ## Journalist
 
 - Create articles
 - Edit their own articles
+- Delete their own articles
 - Create newsletters
 - Edit their own newsletters
 
 ## Editor
 
+- Create publishers
+- Assign journalists and editors to publishers
 - Review submitted articles
 - Approve articles
-- Edit articles
-- Delete articles
 - Manage newsletters
+
+---
+
+# Workflow
+
+1. Editors create publishers.
+2. Editors assign journalists to publishers.
+3. Journalists create articles and newsletters.
+4. Journalists assign publishers to articles.
+5. Editors review and approve articles.
+6. Readers subscribe to publishers.
+7. Email notifications are sent to subscribers.
 
 ---
 
@@ -163,13 +175,13 @@ http://127.0.0.1:8000/
 
 Obtain an access token:
 
-```
+```text
 POST /api/token/
 ```
 
 Refresh an access token:
 
-```
+```text
 POST /api/token/refresh/
 ```
 
@@ -178,7 +190,7 @@ POST /api/token/refresh/
 ## Article Endpoints
 
 | Method | Endpoint | Description |
-|---------|----------|-------------|
+|----------|----------|-------------|
 | GET | `/api/articles/` | List articles |
 | GET | `/api/articles/<id>/` | Retrieve an article |
 | GET | `/api/articles/subscribed/` | View subscribed articles |
@@ -190,7 +202,7 @@ POST /api/token/refresh/
 
 ## Internal Approval Endpoint
 
-```
+```text
 POST /api/approved/
 ```
 
@@ -203,7 +215,7 @@ Used internally when an editor approves an article.
 Run the automated unit tests:
 
 ```bash
-python manage.py test news
+python manage.py test
 ```
 
 Current test coverage includes:
@@ -220,7 +232,7 @@ Current test coverage includes:
 
 # Project Structure
 
-```
+```text
 News-Application/
 │
 ├── manage.py
@@ -259,7 +271,6 @@ Possible future enhancements include:
 - Article categories and tags
 - Rich text editor for articles
 - User profile pages
-- Publisher management interface
 - Image uploads for articles
 - Pagination and filtering
 - Docker deployment

@@ -4,6 +4,7 @@ from django.contrib.auth.forms import UserCreationForm
 from .models import Article
 from .models import CustomUser
 from .models import Newsletter
+from .models import Publisher
 
 
 class RegisterForm(UserCreationForm):
@@ -41,4 +42,16 @@ class NewsletterForm(forms.ModelForm):
             "title",
             "description",
             "articles",
+        )
+
+class PublisherForm(forms.ModelForm):
+
+    class Meta:
+        model = Publisher
+
+        fields = (
+            "name",
+            "description",
+            "editors",
+            "journalists",
         )

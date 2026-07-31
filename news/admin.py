@@ -43,12 +43,25 @@ class CustomUserAdmin(UserAdmin):
 
 @admin.register(Publisher)
 class PublisherAdmin(admin.ModelAdmin):
-    list_display = ("name",)
-    search_fields = ("name",)
+
+    list_display = (
+        "name",
+        "description",
+    )
+
+    search_fields = (
+        "name",
+    )
+
+    filter_horizontal = (
+        "editors",
+        "journalists",
+    )
 
 
 @admin.register(Article)
 class ArticleAdmin(admin.ModelAdmin):
+
     list_display = (
         "title",
         "author",
@@ -70,6 +83,7 @@ class ArticleAdmin(admin.ModelAdmin):
 
 @admin.register(Newsletter)
 class NewsletterAdmin(admin.ModelAdmin):
+
     list_display = (
         "title",
         "author",

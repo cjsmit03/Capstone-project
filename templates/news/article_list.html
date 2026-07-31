@@ -4,42 +4,36 @@
 
 <h2>Articles</h2>
 
+{% if user.role == "journalist" %}
 <a href="{% url 'article_create' %}"
    class="btn btn-primary mb-3">
-
-Create Article
-
+    Create Article
 </a>
+{% endif %}
 
 {% for article in articles %}
 
 <div class="card mb-3">
 
-<div class="card-body">
+    <div class="card-body">
 
-<h4>
+        <h4>
 
-<a href="{% url 'article_detail' article.pk %}">
+            <a href="{% url 'article_detail' article.pk %}">
+                {{ article.title }}
+            </a>
 
-{{ article.title }}
+        </h4>
 
-</a>
+        <p>
+            {{ article.content|truncatewords:30 }}
+        </p>
 
-</h4>
+        <small>
+            {{ article.author }}
+        </small>
 
-<p>
-
-{{ article.content|truncatewords:30 }}
-
-</p>
-
-<small>
-
-{{ article.author }}
-
-</small>
-
-</div>
+    </div>
 
 </div>
 

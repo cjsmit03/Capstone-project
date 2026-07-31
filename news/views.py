@@ -10,6 +10,9 @@ import requests
 
 from .forms import ArticleForm, NewsletterForm, RegisterForm
 from .models import Article, Newsletter
+from .forms import PublisherForm
+from .models import CustomUser
+from .models import Publisher
 
 
 def home(request):
@@ -393,3 +396,81 @@ def newsletter_delete(request, pk):
     )
 
     return redirect("newsletter_list")
+
+@login_required
+def publisher_list(request):
+
+    publishers = Publisher.objects.all()
+
+    return render(
+        request,
+        "news/publisher_list.html",
+        {"publishers": publishers},
+    )
+
+
+@login_required
+def publisher_create(request):
+
+    if request.user.role != "editor":
+        return HttpResponseForbidden()
+
+    if request.method == "POST":
+        form = PublisherForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Publisher created.")
+            return redirect("publisher_list")
+
+    else:
+        form = PublisherForm()
+
+    return render(
+        request,
+        "news/publisher_form.html",
+        {
+            "form": form,
+            "title": "Create Publisher",
+        },
+    )
+
+
+@login_required
+def subscribe_publisher(request, pk):
+
+    publisher = get_object_or_404(
+        Publisher,
+        pk=pk,
+    )
+
+    request.user.publisher_subscriptions.add(
+        publisher,
+    )
+
+    messages.success(
+        request,
+        "Subscription successful.",
+    )
+
+    return redirect("publisher_list")
+
+
+@login_required
+def subscribe_journalist(request, pk):
+
+    journalist = get_object_or_404(
+        CustomUser,
+        pk=pk,
+    )
+
+    request.user.journalist_subscriptions.add(
+        journalist,
+    )
+
+    messages.success(
+        request,
+        "Subscription successful.",
+    )
+
+    return redirect("home")
