@@ -23,6 +23,8 @@ This application provides a role-based news publishing platform where journalist
 - JWT Authentication
 - MariaDB database support
 - Automated unit tests
+- Sphinx documentation
+- Docker support
 
 ---
 
@@ -36,6 +38,16 @@ This application provides a role-based news publishing platform where journalist
 - Requests
 - HTML5
 - Bootstrap
+- Sphinx
+- Docker
+
+---
+
+# Repository
+
+```text
+https://github.com/cjsmit03/Capstone-project.git
+```
 
 ---
 
@@ -44,8 +56,8 @@ This application provides a role-based news publishing platform where journalist
 ## Clone the repository
 
 ```bash
-git clone https://github.com/cjsmit03/News-Application.git
-cd News-Application
+git clone https://github.com/cjsmit03/Capstone-project.git
+cd Capstone-project
 ```
 
 ## Create a virtual environment
@@ -60,6 +72,7 @@ source venv/bin/activate
 ### Windows
 
 ```bash
+python
 python -m venv venv
 venv\Scripts\activate
 ```
@@ -111,22 +124,50 @@ python manage.py migrate
 python manage.py createsuperuser
 ```
 
-Follow the prompts to create an administrator account.
-
 ---
 
 # Running the Application
-
-Start the Django development server:
 
 ```bash
 python manage.py runserver
 ```
 
-Open your browser and navigate to:
+Open your browser:
 
 ```text
 http://127.0.0.1:8000/
+```
+
+---
+
+# Docker Support
+
+## Build the image
+
+```bash
+docker build -t news-application .
+```
+
+## Run the container
+
+```bash
+docker run -p 8000:8000 news-application
+```
+
+---
+
+# Sphinx Documentation
+
+Generate the documentation:
+
+```bash
+make -C docs html
+```
+
+The generated files will be placed in:
+
+```text
+docs/build/html
 ```
 
 ---
@@ -173,15 +214,8 @@ http://127.0.0.1:8000/
 
 ## JWT Authentication
 
-Obtain an access token:
-
 ```text
 POST /api/token/
-```
-
-Refresh an access token:
-
-```text
 POST /api/token/refresh/
 ```
 
@@ -190,7 +224,7 @@ POST /api/token/refresh/
 ## Article Endpoints
 
 | Method | Endpoint | Description |
-|----------|----------|-------------|
+|----------|------------|-------------|
 | GET | `/api/articles/` | List articles |
 | GET | `/api/articles/<id>/` | Retrieve an article |
 | GET | `/api/articles/subscribed/` | View subscribed articles |
@@ -200,33 +234,21 @@ POST /api/token/refresh/
 
 ---
 
-## Internal Approval Endpoint
-
-```text
-POST /api/approved/
-```
-
-Used internally when an editor approves an article.
-
----
-
 # Running the Tests
-
-Run the automated unit tests:
 
 ```bash
 python manage.py test
 ```
 
-Current test coverage includes:
+---
 
-- User authentication
-- Model creation
-- Article management
-- Newsletter functionality
-- REST API endpoints
-- Email notification workflow
-- Internal REST API integration
+# Branch Structure
+
+```text
+main
+docs
+container
+```
 
 ---
 
@@ -238,48 +260,34 @@ News-Application/
 ├── manage.py
 ├── requirements.txt
 ├── README.md
+├── Dockerfile
+├── .dockerignore
+├── docs/
+├── capstone.txt
 ├── .gitignore
 │
 ├── news/
-│   ├── migrations/
-│   ├── templates/
-│   ├── admin.py
-│   ├── api.py
-│   ├── forms.py
-│   ├── models.py
-│   ├── tests.py
-│   ├── urls.py
-│   └── views.py
-│
 ├── news_project/
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-│
 └── templates/
-    ├── base.html
-    └── news/
 ```
 
 ---
 
 # Future Improvements
 
-Possible future enhancements include:
-
 - Search functionality
 - Article categories and tags
-- Rich text editor for articles
+- Rich text editor support
 - User profile pages
-- Image uploads for articles
+- Image uploads
 - Pagination and filtering
-- Docker deployment
+- Cloud deployment
 
 ---
 
 # Author
 
-**CJ Smit**
+CJ Smit
 
 HyperionDev Django Capstone Project
 
