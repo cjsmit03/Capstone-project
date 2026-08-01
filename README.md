@@ -2,27 +2,24 @@
 
 A Django-based News Application developed as part of the HyperionDev Django Capstone Project.
 
-This application provides a role-based news publishing platform where journalists create articles and newsletters, editors create publishers and approve content, and readers subscribe to publishers to receive email notifications when new articles are published.
+This application provides a role-based news publishing platform where journalists create articles and newsletters, editors create publishers and approve content, and readers subscribe to publishers to receive notifications whenever new articles are published.
 
 ---
 
 # Features
 
-- Custom User model
-- Role-based authentication
-    - Reader
-    - Journalist
-    - Editor
+- Custom user model
+- Role-based authentication system
 - Publisher management
 - Article management
 - Newsletter management
 - Article approval workflow
 - Email notifications
-- Django Signals
-- Django REST Framework API
-- JWT Authentication
+- Django signals
+- Django REST Framework (DRF)
+- JWT authentication
 - MariaDB database support
-- Automated unit tests
+- Automated unit testing
 - Sphinx documentation
 - Docker support
 
@@ -45,6 +42,8 @@ This application provides a role-based news publishing platform where journalist
 
 # Repository
 
+Repository URL:
+
 ```text
 https://github.com/cjsmit03/Capstone-project.git
 ```
@@ -60,6 +59,8 @@ git clone https://github.com/cjsmit03/Capstone-project.git
 cd Capstone-project
 ```
 
+---
+
 ## Create a virtual environment
 
 ### Linux/macOS
@@ -72,10 +73,11 @@ source venv/bin/activate
 ### Windows
 
 ```bash
-python
 python -m venv venv
 venv\Scripts\activate
 ```
+
+---
 
 ## Install the required packages
 
@@ -104,10 +106,25 @@ GRANT ALL PRIVILEGES ON newsdb.* TO 'newsuser'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-Update your database configuration inside:
+---
+
+Update the database configuration inside:
 
 ```text
 news_project/settings.py
+```
+
+```python
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": "newsdb",
+        "USER": "newsuser",
+        "PASSWORD": "password123",
+        "HOST": "127.0.0.1",
+        "PORT": "3306",
+    }
+}
 ```
 
 Run the migrations:
@@ -128,8 +145,36 @@ python manage.py createsuperuser
 
 # Running the Application
 
+Start the Django development server:
+
 ```bash
 python manage.py runserver
+```
+
+Open the application in your browser:
+
+```text
+http://127.0.0.1:8000/
+```
+
+---
+
+# Docker Support
+
+The project includes a Docker configuration that automatically installs dependencies, copies the application files, and collects static files.
+
+## Build the image
+
+```bash
+sudo docker build -t news-application .
+```
+
+---
+
+## Run the container
+
+```bash
+sudo docker run --network host news-application
 ```
 
 Open your browser:
@@ -140,19 +185,12 @@ http://127.0.0.1:8000/
 
 ---
 
-# Docker Support
+### Docker Notes
 
-## Build the image
-
-```bash
-docker build -t news-application .
-```
-
-## Run the container
-
-```bash
-docker run -p 8000:8000 news-application
-```
+- MariaDB must already be running on the host machine.
+- The database host is configured as `127.0.0.1`.
+- Static files are collected automatically during the build process.
+- The application exposes port `8000`.
 
 ---
 
@@ -164,7 +202,7 @@ Generate the documentation:
 make -C docs html
 ```
 
-The generated files will be placed in:
+The generated documentation will be available in:
 
 ```text
 docs/build/html
@@ -176,11 +214,17 @@ docs/build/html
 
 ## Reader
 
+Readers can:
+
 - View approved articles
 - View newsletters
 - Subscribe to publishers
 
+---
+
 ## Journalist
+
+Journalists can:
 
 - Create articles
 - Edit their own articles
@@ -188,7 +232,11 @@ docs/build/html
 - Create newsletters
 - Edit their own newsletters
 
+---
+
 ## Editor
+
+Editors can:
 
 - Create publishers
 - Assign journalists and editors to publishers
@@ -198,15 +246,16 @@ docs/build/html
 
 ---
 
-# Workflow
+# Application Workflow
 
 1. Editors create publishers.
 2. Editors assign journalists to publishers.
 3. Journalists create articles and newsletters.
-4. Journalists assign publishers to articles.
-5. Editors review and approve articles.
-6. Readers subscribe to publishers.
-7. Email notifications are sent to subscribers.
+4. Journalists associate articles with publishers.
+5. Editors review submitted articles.
+6. Editors approve articles for publication.
+7. Readers subscribe to publishers.
+8. Subscribers receive notifications when articles are published.
 
 ---
 
@@ -214,20 +263,20 @@ docs/build/html
 
 ## JWT Authentication
 
-```text
-POST /api/token/
-POST /api/token/refresh/
-```
+| Method | Endpoint |
+|------|------|
+| POST | `/api/token/` |
+| POST | `/api/token/refresh/` |
 
 ---
 
 ## Article Endpoints
 
 | Method | Endpoint | Description |
-|----------|------------|-------------|
-| GET | `/api/articles/` | List articles |
-| GET | `/api/articles/<id>/` | Retrieve an article |
-| GET | `/api/articles/subscribed/` | View subscribed articles |
+|------|------|------|
+| GET | `/api/articles/` | Retrieve all articles |
+| GET | `/api/articles/<id>/` | Retrieve a specific article |
+| GET | `/api/articles/subscribed/` | Retrieve subscribed articles |
 | POST | `/api/articles/` | Create an article |
 | PUT | `/api/articles/<id>/` | Update an article |
 | DELETE | `/api/articles/<id>/` | Delete an article |
@@ -235,6 +284,8 @@ POST /api/token/refresh/
 ---
 
 # Running the Tests
+
+Execute all tests:
 
 ```bash
 python manage.py test
@@ -244,30 +295,31 @@ python manage.py test
 
 # Branch Structure
 
-```text
-main
-docs
-container
-```
+| Branch | Description |
+|------|------|
+| `main` | Main application code |
+| `docs` | Sphinx documentation |
+| `container` | Docker implementation |
 
 ---
 
 # Project Structure
 
 ```text
-News-Application/
+Capstone-project/
 │
 ├── manage.py
 ├── requirements.txt
 ├── README.md
 ├── Dockerfile
 ├── .dockerignore
-├── docs/
-├── capstone.txt
 ├── .gitignore
+├── capstone.txt
+├── docs/
 │
 ├── news/
 ├── news_project/
+├── static/
 └── templates/
 ```
 
@@ -276,19 +328,23 @@ News-Application/
 # Future Improvements
 
 - Search functionality
-- Article categories and tags
+- Article categories
 - Rich text editor support
 - User profile pages
 - Image uploads
-- Pagination and filtering
+- Pagination
 - Cloud deployment
 
 ---
 
 # Author
 
-CJ Smit
+**CJ Smit**
 
 HyperionDev Django Capstone Project
 
-GitHub: https://github.com/cjsmit03
+GitHub:
+
+```text
+https://github.com/cjsmit03
+```
