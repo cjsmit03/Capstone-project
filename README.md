@@ -214,48 +214,41 @@ docs/build/html
 
 ## Reader
 
-Readers can:
-
 - View approved articles
 - View newsletters
+- View articles contained in newsletters
 - Subscribe to publishers
-
----
+- Subscribe to journalists
 
 ## Journalist
-
-Journalists can:
 
 - Create articles
 - Edit their own articles
 - Delete their own articles
 - Create newsletters
 - Edit their own newsletters
-
----
+- Delete their own newsletters
 
 ## Editor
 
-Editors can:
-
 - Create publishers
-- Assign journalists and editors to publishers
 - Review submitted articles
+- Edit Articles and newsletters
 - Approve articles
 - Manage newsletters
+- Delete newsletters
 
 ---
 
-# Application Workflow
+# Workflow
 
 1. Editors create publishers.
 2. Editors assign journalists to publishers.
 3. Journalists create articles and newsletters.
-4. Journalists associate articles with publishers.
-5. Editors review submitted articles.
-6. Editors approve articles for publication.
-7. Readers subscribe to publishers.
-8. Subscribers receive notifications when articles are published.
+4. Journalists assign publishers to articles.
+5. Editors review and approve articles.
+6. Readers subscribe to publishers.
+7. Email notifications are sent to subscribers.
 
 ---
 
