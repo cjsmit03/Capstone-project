@@ -245,6 +245,7 @@
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.models.CustomUser.password"><code class="docutils literal notranslate"><span class="pre">CustomUser.password</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.models.CustomUser.publisher_subscriptions"><code class="docutils literal notranslate"><span class="pre">CustomUser.publisher_subscriptions</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.models.CustomUser.role"><code class="docutils literal notranslate"><span class="pre">CustomUser.role</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.html#news.models.CustomUser.save"><code class="docutils literal notranslate"><span class="pre">CustomUser.save()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.models.CustomUser.user_permissions"><code class="docutils literal notranslate"><span class="pre">CustomUser.user_permissions</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.models.CustomUser.username"><code class="docutils literal notranslate"><span class="pre">CustomUser.username</span></code></a></li>
 </ul>
@@ -315,12 +316,17 @@
 <li class="toctree-l2"><a class="reference internal" href="news.html#module-news.tests">news.tests module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="news.html#news.tests.NewsTests"><code class="docutils literal notranslate"><span class="pre">NewsTests</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.setUp"><code class="docutils literal notranslate"><span class="pre">NewsTests.setUp()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_article_approval"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_article_approval()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_article_created"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_article_created()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_get_single_article"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_get_single_article()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_newsletter_access"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_newsletter_access()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_newsletter_contains_article"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_newsletter_contains_article()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_newsletter_created"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_newsletter_created()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_non_editor_cannot_approve_article"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_non_editor_cannot_approve_article()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_publisher_subscription"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_publisher_subscription()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_reader_can_view_articles"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_reader_can_view_articles()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_reader_cannot_create_article"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_reader_cannot_create_article()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_requests_mock"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_requests_mock()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_send_mail_mock"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_send_mail_mock()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_subscribed_articles"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_subscribed_articles()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="news.html#news.tests.NewsTests.test_users_created"><code class="docutils literal notranslate"><span class="pre">NewsTests.test_users_created()</span></code></a></li>
 </ul>
@@ -339,6 +345,7 @@
 <li class="toctree-l3"><a class="reference internal" href="news.html#news.views.login_user"><code class="docutils literal notranslate"><span class="pre">login_user()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="news.html#news.views.newsletter_create"><code class="docutils literal notranslate"><span class="pre">newsletter_create()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="news.html#news.views.newsletter_delete"><code class="docutils literal notranslate"><span class="pre">newsletter_delete()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news.views.newsletter_detail"><code class="docutils literal notranslate"><span class="pre">newsletter_detail()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="news.html#news.views.newsletter_edit"><code class="docutils literal notranslate"><span class="pre">newsletter_edit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="news.html#news.views.newsletter_list"><code class="docutils literal notranslate"><span class="pre">newsletter_list()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="news.html#news.views.pending_articles"><code class="docutils literal notranslate"><span class="pre">pending_articles()</span></code></a></li>

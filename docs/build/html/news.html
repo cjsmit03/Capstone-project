@@ -116,6 +116,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#news.views.login_user"><code class="docutils literal notranslate"><span class="pre">login_user()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#news.views.newsletter_create"><code class="docutils literal notranslate"><span class="pre">newsletter_create()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#news.views.newsletter_delete"><code class="docutils literal notranslate"><span class="pre">newsletter_delete()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.newsletter_detail"><code class="docutils literal notranslate"><span class="pre">newsletter_detail()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#news.views.newsletter_edit"><code class="docutils literal notranslate"><span class="pre">newsletter_edit()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#news.views.newsletter_list"><code class="docutils literal notranslate"><span class="pre">newsletter_list()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#news.views.pending_articles"><code class="docutils literal notranslate"><span class="pre">pending_articles()</span></code></a></li>
@@ -344,7 +345,7 @@
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.api_views.ArticleDetail.queryset">
-<span class="sig-name descname"><span class="pre">queryset</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;QuerySet</span> <span class="pre">[&lt;Article:</span> <span class="pre">Hii&gt;]&gt;</span></span><a class="headerlink" href="#news.api_views.ArticleDetail.queryset" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">queryset</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;QuerySet</span> <span class="pre">[&lt;Article:</span> <span class="pre">new</span> <span class="pre">one&gt;]&gt;</span></span><a class="headerlink" href="#news.api_views.ArticleDetail.queryset" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -371,7 +372,7 @@
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.api_views.ArticleList.queryset">
-<span class="sig-name descname"><span class="pre">queryset</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;QuerySet</span> <span class="pre">[&lt;Article:</span> <span class="pre">Hii&gt;]&gt;</span></span><a class="headerlink" href="#news.api_views.ArticleList.queryset" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">queryset</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;QuerySet</span> <span class="pre">[&lt;Article:</span> <span class="pre">new</span> <span class="pre">one&gt;]&gt;</span></span><a class="headerlink" href="#news.api_views.ArticleList.queryset" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -1008,6 +1009,16 @@ class built by <code class="docutils literal notranslate"><span class="pre">crea
 object the first time, the query is executed.</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="news.models.CustomUser.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#news.models.CustomUser.save" title="Link to this definition"></a></dt>
+<dd><p>Save the current instance. Override this in a subclass if you want to
+control the saving process.</p>
+<p>The ‘force_insert’ and ‘force_update’ parameters can be used to insist
+that the “save” must be an SQL insert or update (or equivalent for
+non-SQL backends), respectively. Normally, they should not be set.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.models.CustomUser.user_permissions">
 <span class="sig-name descname"><span class="pre">user_permissions</span></span><a class="headerlink" href="#news.models.CustomUser.user_permissions" title="Link to this definition"></a></dt>
@@ -1392,51 +1403,90 @@ class built by <code class="docutils literal notranslate"><span class="pre">crea
 <dt class="sig sig-object py" id="news.tests.NewsTests">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.tests.</span></span><span class="sig-name descname"><span class="pre">NewsTests</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<p>Test suite for the news application.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="news.tests.NewsTests.setUp">
 <span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.setUp" title="Link to this definition"></a></dt>
-<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+<dd><p>Create test data.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.tests.NewsTests.test_article_approval">
+<span class="sig-name descname"><span class="pre">test_article_approval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_post</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_send</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_article_approval" title="Link to this definition"></a></dt>
+<dd><p>Verify that article approval triggers notifications.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="news.tests.NewsTests.test_article_created">
 <span class="sig-name descname"><span class="pre">test_article_created</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_article_created" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Verify that an article is created successfully.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="news.tests.NewsTests.test_get_single_article">
 <span class="sig-name descname"><span class="pre">test_get_single_article</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_get_single_article" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Verify that a single article can be retrieved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.tests.NewsTests.test_newsletter_access">
+<span class="sig-name descname"><span class="pre">test_newsletter_access</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_newsletter_access" title="Link to this definition"></a></dt>
+<dd><p>Verify that newsletters can be viewed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.tests.NewsTests.test_newsletter_contains_article">
+<span class="sig-name descname"><span class="pre">test_newsletter_contains_article</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_newsletter_contains_article" title="Link to this definition"></a></dt>
+<dd><p>Verify that newsletters contain articles.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="news.tests.NewsTests.test_newsletter_created">
 <span class="sig-name descname"><span class="pre">test_newsletter_created</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_newsletter_created" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Verify that a newsletter is created successfully.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.tests.NewsTests.test_non_editor_cannot_approve_article">
+<span class="sig-name descname"><span class="pre">test_non_editor_cannot_approve_article</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_non_editor_cannot_approve_article" title="Link to this definition"></a></dt>
+<dd><p>Verify that non-editors cannot approve articles.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.tests.NewsTests.test_publisher_subscription">
+<span class="sig-name descname"><span class="pre">test_publisher_subscription</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_publisher_subscription" title="Link to this definition"></a></dt>
+<dd><p>Verify that publisher subscriptions work correctly.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="news.tests.NewsTests.test_reader_can_view_articles">
 <span class="sig-name descname"><span class="pre">test_reader_can_view_articles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_reader_can_view_articles" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Verify that readers can view articles.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.tests.NewsTests.test_reader_cannot_create_article">
+<span class="sig-name descname"><span class="pre">test_reader_cannot_create_article</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_reader_cannot_create_article" title="Link to this definition"></a></dt>
+<dd><p>Verify that readers cannot create articles.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="news.tests.NewsTests.test_requests_mock">
 <span class="sig-name descname"><span class="pre">test_requests_mock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_post</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_requests_mock" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="news.tests.NewsTests.test_send_mail_mock">
-<span class="sig-name descname"><span class="pre">test_send_mail_mock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_send</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_send_mail_mock" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Verify that the API request succeeds.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="news.tests.NewsTests.test_subscribed_articles">
 <span class="sig-name descname"><span class="pre">test_subscribed_articles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_subscribed_articles" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Verify that subscribed articles are returned.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="news.tests.NewsTests.test_users_created">
 <span class="sig-name descname"><span class="pre">test_users_created</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#news.tests.NewsTests.test_users_created" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Verify that users are created successfully.</p>
+</dd></dl>
 
 </dd></dl>
 
@@ -1505,6 +1555,11 @@ class built by <code class="docutils literal notranslate"><span class="pre">crea
 <span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">newsletter_delete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#news.views.newsletter_delete" title="Link to this definition"></a></dt>
 <dd><p>Delete a newsletter.</p>
 </dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.newsletter_detail">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">newsletter_detail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#news.views.newsletter_detail" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="news.views.newsletter_edit">
