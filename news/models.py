@@ -79,6 +79,19 @@ class CustomUser(AbstractUser):
     def __str__(self):
         return self.username
 
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+
+        if self.role == "reader":
+            self.journalist_subscriptions.clear()
+
+        elif self.role == "journalist":
+            self.publisher_subscriptions.clear()
+
+        elif self.role == "editor":
+            self.publisher_subscriptions.clear()
+            self.journalist_subscriptions.clear()
+
 
 class Article(models.Model):
     title = models.CharField(max_length=200)

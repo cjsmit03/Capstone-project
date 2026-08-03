@@ -17,7 +17,11 @@
 
     <div class="card-body">
 
-        <h4>{{ newsletter.title }}</h4>
+        <h4>
+            <a href="{% url 'newsletter_detail' newsletter.pk %}">
+                {{ newsletter.title }}
+            </a>
+        </h4>
 
         <p>{{ newsletter.description }}</p>
 
@@ -36,10 +40,10 @@
 
         {% endif %}
 
-        {% if user.role == "editor" %}
+        {% if user == newsletter.author or user.role == "editor" %}
 
         <a class="btn btn-danger"
-           href="{% url 'newsletter_delete' newsletter.pk %}">
+        href="{% url 'newsletter_delete' newsletter.pk %}">
             Delete
         </a>
 

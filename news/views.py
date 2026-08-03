@@ -268,9 +268,28 @@ def approve_article(request, pk):
     )
 
     if recipients:
+        message = f"""
+        Hello,
+
+        A new article has been published.
+
+        Title:
+        {article.title}
+
+        Publisher:
+        {article.publisher}
+
+        Content:
+        {article.content}
+
+        You are receiving this email because you subscribed to this publisher or journalist.
+
+        News Portal Team
+        """
+
         send_mail(
-            subject=article.title,
-            message=article.content,
+            subject=f"New article: {article.title}",
+            message=message,
             from_email=None,
             recipient_list=recipients,
             fail_silently=True,
@@ -385,7 +404,10 @@ def newsletter_delete(request, pk):
         pk=pk,
     )
 
-    if request.user.role != "editor":
+    if (
+        request.user != newsletter.author
+        and request.user.role != "editor"
+    ):
         return HttpResponseForbidden()
 
     newsletter.delete()
@@ -474,3 +496,17 @@ def subscribe_journalist(request, pk):
     )
 
     return redirect("home")
+
+
+@login_required
+def newsletter_detail(request, pk):
+    newsletter = get_object_or_404(
+        Newsletter,
+        pk=pk,
+    )
+
+    return render(
+        request,
+        "news/newsletter_detail.html",
+        {"newsletter": newsletter},
+    )

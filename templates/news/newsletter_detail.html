@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ newsletter.title }}</h2>
+
+<p>{{ newsletter.description }}</p>
+
+<hr>
+
+<h4>Articles</h4>
+
+{% for article in newsletter.articles.all %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <h5>
+            <a href="{% url 'article_detail' article.pk %}">
+                {{ article.title }}
+            </a>
+        </h5>
+
+        <p>{{ article.content|truncatewords:30 }}</p>
+
+    </div>
+</div>
+
+{% empty %}
+
+<p>No articles found.</p>
+
+{% endfor %}
+
+{% endblock %}
