@@ -9,8 +9,8 @@ __pycache__/
 *$py.class
 
 # Distribution files
-build/
-dist/
+/build/
+/dist/
 *.egg-info/
 
 # Django
@@ -34,6 +34,8 @@ Thumbs.db
 
 # Sphinx
 docs/_build/
+!docs/build/
+!docs/build/**
 
 # Docker
 *.pid
