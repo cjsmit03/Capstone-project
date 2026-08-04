@@ -23,6 +23,14 @@ class RegisterForm(UserCreationForm):
 
 class ArticleForm(forms.ModelForm):
 
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if user and user.role == "journalist":
+            self.fields["publisher"].queryset = (
+                Publisher.objects.filter(journalists=user)
+            )
+
     class Meta:
         model = Article
 
@@ -35,6 +43,13 @@ class ArticleForm(forms.ModelForm):
 
 class NewsletterForm(forms.ModelForm):
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields["articles"].queryset = (
+            Article.objects.filter(approved=True)
+        )
+
     class Meta:
         model = Newsletter
 
@@ -43,6 +58,7 @@ class NewsletterForm(forms.ModelForm):
             "description",
             "articles",
         )
+
 
 class PublisherForm(forms.ModelForm):
 
@@ -54,4 +70,15 @@ class PublisherForm(forms.ModelForm):
             "description",
             "editors",
             "journalists",
+        )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields["journalists"].queryset = (
+            CustomUser.objects.filter(role="journalist")
+        )
+
+        self.fields["editors"].queryset = (
+            CustomUser.objects.filter(role="editor")
         )

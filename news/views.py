@@ -119,7 +119,10 @@ def article_create(request):
         )
 
     if request.method == "POST":
-        form = ArticleForm(request.POST)
+        form = ArticleForm(
+            request.POST,
+            user=request.user,
+        )
 
         if form.is_valid():
             article = form.save(commit=False)
@@ -136,7 +139,9 @@ def article_create(request):
                 article.pk,
             )
     else:
-        form = ArticleForm()
+        form = ArticleForm(
+            user=request.user,
+        )
 
     return render(
         request,
@@ -167,6 +172,7 @@ def article_edit(request, pk):
         form = ArticleForm(
             request.POST,
             instance=article,
+            user=request.user,
         )
 
         if form.is_valid():
@@ -184,6 +190,7 @@ def article_edit(request, pk):
     else:
         form = ArticleForm(
             instance=article,
+            user=request.user,
         )
 
     return render(
