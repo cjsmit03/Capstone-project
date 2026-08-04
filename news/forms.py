@@ -8,8 +8,11 @@ from .models import Publisher
 
 
 class RegisterForm(UserCreationForm):
+    """Form used to register new users."""
 
     class Meta:
+        """Configure the registration form."""
+
         model = CustomUser
 
         fields = (
@@ -22,8 +25,10 @@ class RegisterForm(UserCreationForm):
 
 
 class ArticleForm(forms.ModelForm):
+    """Form used to create and edit articles."""
 
     def __init__(self, *args, user=None, **kwargs):
+        """Restrict publishers to those assigned to a journalist."""
         super().__init__(*args, **kwargs)
 
         if user and user.role == "journalist":
@@ -32,6 +37,8 @@ class ArticleForm(forms.ModelForm):
             )
 
     class Meta:
+        """Configure the article form."""
+
         model = Article
 
         fields = (
@@ -42,8 +49,10 @@ class ArticleForm(forms.ModelForm):
 
 
 class NewsletterForm(forms.ModelForm):
+    """Form used to create and edit newsletters."""
 
     def __init__(self, *args, **kwargs):
+        """Restrict newsletter articles to approved articles."""
         super().__init__(*args, **kwargs)
 
         self.fields["articles"].queryset = (
@@ -51,6 +60,8 @@ class NewsletterForm(forms.ModelForm):
         )
 
     class Meta:
+        """Configure the newsletter form."""
+
         model = Newsletter
 
         fields = (
@@ -61,8 +72,11 @@ class NewsletterForm(forms.ModelForm):
 
 
 class PublisherForm(forms.ModelForm):
+    """Form used to create and edit publishers."""
 
     class Meta:
+        """Configure the publisher form."""
+
         model = Publisher
 
         fields = (
@@ -73,6 +87,7 @@ class PublisherForm(forms.ModelForm):
         )
 
     def __init__(self, *args, **kwargs):
+        """Restrict users according to their assigned roles."""
         super().__init__(*args, **kwargs)
 
         self.fields["journalists"].queryset = (

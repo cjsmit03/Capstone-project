@@ -7,9 +7,13 @@ from .models import Publisher
 
 
 class PublisherSerializer(serializers.ModelSerializer):
+    """Serializer used for publisher objects."""
 
     class Meta:
+        """Configure the publisher serializer."""
+
         model = Publisher
+
         fields = [
             "id",
             "name",
@@ -18,9 +22,13 @@ class PublisherSerializer(serializers.ModelSerializer):
 
 
 class UserSerializer(serializers.ModelSerializer):
+    """Serializer used for user objects."""
 
     class Meta:
+        """Configure the user serializer."""
+
         model = CustomUser
+
         fields = [
             "id",
             "username",
@@ -30,11 +38,15 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 class NewsletterSerializer(serializers.ModelSerializer):
+    """Serializer used for newsletter objects."""
 
     author = UserSerializer(read_only=True)
 
     class Meta:
+        """Configure the newsletter serializer."""
+
         model = Newsletter
+
         fields = [
             "id",
             "title",
@@ -51,6 +63,7 @@ class NewsletterSerializer(serializers.ModelSerializer):
 
 
 class ArticleSerializer(serializers.ModelSerializer):
+    """Serializer used for article objects."""
 
     author = UserSerializer(read_only=True)
 
@@ -60,6 +73,8 @@ class ArticleSerializer(serializers.ModelSerializer):
     )
 
     class Meta:
+        """Configure the article serializer."""
+
         model = Article
 
         fields = [

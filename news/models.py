@@ -11,6 +11,8 @@ ROLE_CHOICES = (
 
 
 class Publisher(models.Model):
+    """Represents a news publisher."""
+
     name = models.CharField(max_length=100, unique=True)
 
     description = models.TextField(blank=True)
@@ -28,10 +30,13 @@ class Publisher(models.Model):
     )
 
     class Meta:
+        """Configure the Publisher model."""
+
         ordering = ["name"]
         verbose_name_plural = "Publishers"
 
     def __str__(self):
+        """Return the publisher name."""
         return self.name
 
 
@@ -77,9 +82,14 @@ class CustomUser(AbstractUser):
         return self.role == "editor"
 
     def __str__(self):
+        """Return the username."""
         return self.username
 
     def save(self, *args, **kwargs):
+        """
+        Save the user and remove subscriptions that are not
+        applicable to the selected role.
+        """
         super().save(*args, **kwargs)
 
         if self.role == "reader":
@@ -94,6 +104,8 @@ class CustomUser(AbstractUser):
 
 
 class Article(models.Model):
+    """Represents an article submitted by a journalist."""
+
     title = models.CharField(max_length=200)
 
     content = models.TextField()
@@ -117,9 +129,13 @@ class Article(models.Model):
     approved = models.BooleanField(default=False)
 
     class Meta:
+        """Configure the Article model."""
+
         ordering = ["-created_at"]
 
     def clean(self):
+        """Validate the article before saving."""
+
         author = getattr(self, "author", None)
 
         if author is None and self.publisher is None:
@@ -128,10 +144,13 @@ class Article(models.Model):
             )
 
     def __str__(self):
+        """Return the article title."""
         return self.title
 
 
 class Newsletter(models.Model):
+    """Represents a newsletter created by a journalist."""
+
     title = models.CharField(max_length=200)
 
     description = models.TextField()
@@ -151,11 +170,18 @@ class Newsletter(models.Model):
     )
 
     class Meta:
+        """Configure the Newsletter model."""
+
         ordering = ["-created_at"]
 
     def clean(self):
+        """Validate the newsletter title."""
+
         if not self.title.strip():
-            raise ValidationError("Newsletter title cannot be empty.")
+            raise ValidationError(
+                "Newsletter title cannot be empty."
+            )
 
     def __str__(self):
+        """Return the newsletter title."""
         return self.title

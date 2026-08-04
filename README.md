@@ -25,6 +25,18 @@ This application provides a role-based news publishing platform where journalist
 
 ---
 
+# System Overview
+
+The application uses three roles:
+
+- Readers consume content and subscribe to publishers and journalists.
+- Journalists create articles and newsletters.
+- Editors manage publishers and approve articles before publication.
+
+This approval process ensures that only reviewed content becomes visible to readers.
+
+---
+
 # Technologies Used
 
 - Python 3
@@ -88,6 +100,12 @@ pip install -r requirements.txt
 ---
 
 # Database Configuration (MariaDB)
+
+Log in to MariaDB:
+
+```bash
+mysql -u root -p
+```
 
 Create the database:
 
@@ -233,22 +251,32 @@ docs/build/html
 
 - Create publishers
 - Review submitted articles
-- Edit Articles and newsletters
+- Edit articles and newsletters
 - Approve articles
 - Manage newsletters
 - Delete newsletters
 
 ---
 
-# Workflow
+# Article Approval Workflow
 
 1. Editors create publishers.
+
 2. Editors assign journalists to publishers.
+
 3. Journalists create articles and newsletters.
+
 4. Journalists assign publishers to articles.
-5. Editors review and approve articles.
-6. Readers subscribe to publishers.
-7. Email notifications are sent to subscribers.
+
+5. Editors review submitted articles.
+
+6. Editors may edit, delete, or approve articles.
+
+7. Only approved articles are visible to readers.
+
+8. Readers subscribe to publishers and journalists.
+
+9. Email notifications are sent automatically when an article is approved.
 
 ---
 
